@@ -1,8 +1,8 @@
-# Phantom Detect — Detection Engineering from Offensive Research
+# 👻 Phantom Detect — Detection Engineering from Offensive Research
 
-**"I built the weapon, then I built the shield."**
+> *"I built the weapon, then I built the shield."*
 
-Phantom Detect analyzes offensive tool source code, extracts behavioral indicators mapped to MITRE ATT&CK, and generates YARA + Sigma detection signatures automatically. Feed it your own malware — it outputs the rules to catch it.
+Phantom Detect reads offensive tool source code, pulls behavioral indicators mapped to MITRE ATT&CK, and writes YARA + Sigma detection signatures. Feed it your own malware — it outputs the rules to catch it.
 
 ## The Adversary Research Loop
 
@@ -12,34 +12,34 @@ Offensive Tool (BRIAR, Gauntlet, etc.)
          ▼
    Phantom Detect
    ┌──────────────┐
-   │ Code Analysis │ → Extract behavioral indicators
+   │ Code Analysis │ → Behavioral indicator extraction
    │ YARA Gen      │ → File/memory detection rules
-   │ Sigma Gen     │ → SIEM detection rules (Splunk, Elastic, etc.)
-   │ HTML Report   │ → Visual assessment with MITRE mapping
+   │ Sigma Gen     │ → SIEM rules (Splunk, Elastic, etc.)
+   │ HTML Report   │ → Visual assessment w/ MITRE mapping
    └──────────────┘
          │
          ▼
    Detection Signatures
 ```
 
-The interview pitch: **"Here's my APT framework. Here's the tool that generates the signatures to catch it."**
+**The pitch:** *"Here's my APT framework. Here's the tool that writes the signatures to catch it."*
 
 ## Usage
 
 ```bash
-# Analyze BRIAR and generate all signatures
-python3 phantom.py --target ~/Desktop/Specter-Research/BRIAR
+# Analyze a project and generate all signatures
+python3 phantom.py --target ./my-offensive-tool/
 
-# Generate only YARA rules
-python3 phantom.py --target ~/Desktop/Specter-Research/BRIAR --format yara
+# YARA rules only
+python3 phantom.py --target ./my-offensive-tool/ --format yara
 
-# Single file analysis
+# Single file
 python3 phantom.py --target ./malware_sample.py --format both
 
-# Full report with HTML output
-python3 phantom.py --target ~/projects/malware/ --report phantom_report.html
+# Full HTML report
+python3 phantom.py --target ./projects/malware/ --report phantom_report.html
 
-# Combined mode (one rule per project instead of per-category)
+# Combined mode — one rule per project instead of per-category
 python3 phantom.py --target ./rat/ --mode combined
 ```
 
@@ -57,35 +57,35 @@ python3 phantom.py --target ./rat/ --mode combined
 | Lateral Movement | 2 | Pass-the-hash, self-propagation |
 | Discovery | 1 | Network scanning |
 
-**30+ detection patterns** across 9 MITRE ATT&CK categories.
+30+ detection patterns across 9 MITRE ATT&CK categories.
 
 ## Architecture
 
 ```
 phantom-detect/
-├── phantom.py          # CLI entrypoint
+├── phantom.py              # CLI entrypoint
 ├── analyzers/
-│   └── code_analyzer.py    # Source code behavioral analysis (30+ patterns)
+│   └── code_analyzer.py    # Behavioral analysis (30+ patterns)
 ├── generators/
 │   ├── yara_gen.py         # YARA rule generation
 │   └── sigma_gen.py        # Sigma rule generation
 ├── reports/
 │   └── generator.py        # HTML report generator
-├── signatures/              # Generated output
+├── signatures/             # Generated output
 │   ├── *.yar               # YARA rules
-│   └── sigma/*.yml          # Sigma rules
+│   └── sigma/*.yml         # Sigma rules
 └── README.md
 ```
 
 ## Requirements
 
-**Zero external dependencies.** Python 3.10+ stdlib only.
+Zero external dependencies. Python 3.10+ stdlib only.
 
 ## Output Formats
 
-- **YARA**: File-level detection rules with string matching and behavioral conditions
-- **Sigma**: SIEM-compatible rules for Splunk, Elastic, QRadar, Azure Sentinel
-- **HTML**: Visual report with indicator tables, severity scoring, and embedded signatures
+- **YARA** — File-level detection rules with string matching and behavioral conditions
+- **Sigma** — SIEM-compatible rules for Splunk, Elastic, QRadar, Azure Sentinel
+- **HTML** — Visual report with indicator tables, severity scoring, and embedded signatures
 
 ## Authors
 
